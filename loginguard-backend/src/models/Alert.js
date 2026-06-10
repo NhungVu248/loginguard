@@ -7,7 +7,8 @@ const Alert = sequelize.define('Alert', {
   user_id: { type: DataTypes.INTEGER, allowNull: true },
   username: { type: DataTypes.STRING(50), allowNull: false },
   alert_type: {
-    type: DataTypes.ENUM('brute_force', 'high_risk_login', 'ip_blocked', 'account_locked'),
+    // UC14 – thêm new_device_login (UC13) và ip_brute_force (UC12 BR2)
+    type: DataTypes.ENUM('brute_force', 'high_risk_login', 'ip_blocked', 'account_locked', 'new_device_login', 'ip_brute_force'),
     allowNull: false,
   },
   severity: {

@@ -6,10 +6,7 @@ const OTP = require('../models/OTP');
 const LoginLog = require('../models/LoginLog');
 const { sendOTPEmail } = require('../utils/emailService');
 const { getLoginContext } = require('../utils/loginContext');
-
-const OTP_EXPIRES_SECONDS = parseInt(process.env.OTP_EXPIRES_SECONDS) || 300;
-const OTP_MAX_ATTEMPTS = parseInt(process.env.OTP_MAX_ATTEMPTS) || 3;
-const OTP_MAX_RESEND = parseInt(process.env.OTP_MAX_RESEND) || 3;
+const configService = require('../utils/configService');
 
 function generateOTPCode() {
   return String(Math.floor(100000 + Math.random() * 900000));
@@ -23,6 +20,10 @@ async function sendOTP(req, res) {
   try {
     const user = await User.findOne({ where: { username } });
     if (!user) return res.status(404).json({ message: 'Người dùng không tồn tại.' });
+
+    // UC09 – Đọc giới hạn gửi OTP từ cấu hình DB
+    const OTP_EXPIRES_SECONDS = await configService.get('OTP_EXPIRES_SECONDS');
+    const OTP_MAX_RESEND      = await configService.get('OTP_MAX_RESEND');
 
     // BR3: Giới hạn số lần gửi OTP trong 1 giờ
     const recentCount = await OTP.count({
@@ -77,6 +78,9 @@ async function verifyOTP(req, res) {
     const user = await User.findOne({ where: { username } });
     if (!user) return res.status(404).json({ message: 'Người dùng không tồn tại.' });
 
+    // UC09 – Đọc giới hạn từ config DB
+    const OTP_MAX_ATTEMPTS = await configService.get('OTP_MAX_ATTEMPTS');
+
     // Tìm OTP hợp lệ gần nhất
     const otpRecord = await OTP.findOne({
       where: {
@@ -98,18 +102,8 @@ async function verifyOTP(req, res) {
     // E2: Vượt quá số lần thử
     if (otpRecord.attempts >= OTP_MAX_ATTEMPTS) {
       await otpRecord.update({ is_used: true });
-      await LoginLog.create({
-        user_id: user.id,
-        username_attempted: username,
-        ip_address: context.ip,
-        user_agent: context.userAgent,
-        status: 'failed',
-        risk_score: 80,
-      });
-      return res.status(403).json({
-        message: 'Nhập sai OTP quá nhiều lần. Tiến trình đăng nhập bị hủy.',
-        code: 'OTP_MAX_ATTEMPTS',
-      });
+      await LoginLog.create({ user_id: user.id, username_attempted: username, ip_address: context.ip, user_agent: context.userAgent, status: 'failed', risk_score: 80 });
+      return res.status(403).json({ message: 'Nhập sai OTP quá nhiều lần. Tiến trình đăng nhập bị hủy.', code: 'OTP_MAX_ATTEMPTS' });
     }
 
     // 4a: Sai OTP
@@ -121,46 +115,25 @@ async function verifyOTP(req, res) {
 
       if (remaining === 0) {
         await otpRecord.update({ is_used: true });
-        await LoginLog.create({
-          user_id: user.id,
-          username_attempted: username,
-          ip_address: context.ip,
-          user_agent: context.userAgent,
-          status: 'failed',
-          risk_score: 80,
-        });
-        return res.status(403).json({
-          message: 'Nhập sai OTP quá nhiều lần. Tiến trình đăng nhập bị hủy.',
-          code: 'OTP_MAX_ATTEMPTS',
-        });
+        await LoginLog.create({ user_id: user.id, username_attempted: username, ip_address: context.ip, user_agent: context.userAgent, status: 'failed', risk_score: 80 });
+        return res.status(403).json({ message: 'Nhập sai OTP quá nhiều lần. Tiến trình đăng nhập bị hủy.', code: 'OTP_MAX_ATTEMPTS' });
       }
 
-      return res.status(400).json({
-        message: `Mã OTP không đúng. Còn ${remaining} lần thử.`,
-        code: 'OTP_INVALID',
-        remainingAttempts: remaining,
-      });
+      return res.status(400).json({ message: `Mã OTP không đúng. Còn ${remaining} lần thử.`, code: 'OTP_INVALID', remainingAttempts: remaining });
     }
 
-    // OTP hợp lệ — cấp JWT (bước 5, 6)
+    // OTP hợp lệ — cấp JWT
     await otpRecord.update({ is_used: true });
     await user.update({ failed_attempts: 0, is_locked: false, lock_type: null, locked_until: null });
 
     const token = jwt.sign(
-      { userId: user.id, username: user.username },
+      { userId: user.id, username: user.username, role: user.role },
       process.env.JWT_SECRET,
       { expiresIn: process.env.JWT_EXPIRES_IN || '15m' }
     );
 
     // UC10: Ghi log thành công
-    await LoginLog.create({
-      user_id: user.id,
-      username_attempted: username,
-      ip_address: context.ip,
-      user_agent: context.userAgent,
-      status: 'success',
-      risk_score: 0,
-    });
+    await LoginLog.create({ user_id: user.id, username_attempted: username, ip_address: context.ip, user_agent: context.userAgent, status: 'success', risk_score: 0 });
 
     return res.status(200).json({
       status: 'SUCCESS',

@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
-    "seed": "node scripts/createTestUser.js",
+    "seed": "node scripts/seedData.js",
+    "seed:users": "node scripts/createTestUser.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

@@ -1,9 +1,119 @@
 /* CSS dùng chung cho các trang Admin */
 * { box-sizing: border-box; }
 
-.admin-page { min-height: 100vh; background: #f0f4f8; font-family: 'Segoe UI', system-ui, sans-serif; }
+/* ── CSS Variables ── */
+:root {
+  --primary:        #0f3460;
+  --bg-page:        #f0f4f8;
+  --bg-card:        #ffffff;
+  --border:         #e5e7eb;
+  --text-primary:   #1a1a2e;
+  --text-secondary: #6b7280;
+}
+
+.admin-page { min-height: 100vh; background: var(--bg-page); font-family: 'Segoe UI', system-ui, sans-serif; }
 .admin-main  { max-width: 1200px; margin: 0 auto; padding: 28px 24px; }
-.admin-title { font-size: 22px; font-weight: 700; color: #1a1a2e; margin: 0 0 20px; }
+.admin-title { font-size: 22px; font-weight: 700; color: var(--text-primary); margin: 0 0 20px; }
+
+/* ── Container / Page Header (dùng trong các trang UC08 / UC09) ── */
+.admin-container { max-width: 1200px; margin: 0 auto; padding: 28px 24px; }
+
+.admin-page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap;
+}
+.admin-page-title  { font-size: 1.35rem; font-weight: 700; color: var(--text-primary); margin: 0 0 4px; }
+.admin-page-subtitle { font-size: 0.88rem; color: var(--text-secondary); margin: 0; }
+
+/* ── Unified Table ── */
+.admin-table-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.admin-table th {
+  padding: 11px 14px; text-align: left; color: var(--text-secondary);
+  font-weight: 600; font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.4px; border-bottom: 1.5px solid var(--border); white-space: nowrap;
+}
+.admin-table td {
+  padding: 10px 14px; color: #374151;
+  border-bottom: 1px solid #f9fafb; white-space: nowrap;
+}
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: #fafafa; }
+.td-center { text-align: center; }
+.td-empty  { padding: 2rem !important; color: var(--text-secondary); font-size: 0.9rem; }
+
+/* ── Unified Buttons ── */
+.btn-primary {
+  padding: 0.55rem 1.4rem;
+  background: var(--primary); color: #fff;
+  border: none; border-radius: 8px;
+  font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  transition: opacity 0.2s; white-space: nowrap;
+}
+.btn-primary:hover:not(:disabled) { opacity: 0.88; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  padding: 0.55rem 1.4rem;
+  background: #f3f4f6; color: #374151;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-size: 0.9rem; cursor: pointer; transition: background 0.2s;
+}
+.btn-secondary:hover { background: var(--border); }
+
+/* ── Alerts ── */
+.alert-success {
+  padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem;
+  background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0;
+  font-size: 0.9rem; cursor: pointer;
+}
+.alert-error {
+  padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem;
+  background: #fee2e2; color: #dc2626; border: 1px solid #fecaca;
+  font-size: 0.9rem; cursor: pointer;
+}
+
+/* ── Unified Pagination ── */
+.pagination {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1rem; margin-top: 1rem; font-size: 0.88rem; color: var(--text-secondary);
+}
+.pagination button {
+  padding: 5px 14px; border: 1.5px solid var(--border);
+  border-radius: 7px; background: var(--bg-card); color: #374151;
+  font-size: 0.88rem; cursor: pointer;
+}
+.pagination button:hover:not(:disabled) { background: #f3f4f6; }
+.pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Modal (unified) ── */
+.modal-box {
+  background: var(--bg-card); border-radius: 14px;
+  padding: 28px 32px; width: 100%; max-width: 480px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+}
+.modal-box h2 { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0 0 12px; }
+.modal-box p  { font-size: 0.9rem; color: #374151; margin: 0 0 10px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 1.25rem; }
+
+/* ── Form groups ── */
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+.form-input {
+  width: 100%; padding: 0.55rem 0.8rem;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  background: var(--bg-page); color: var(--text-primary);
+  font-size: 0.9rem; box-sizing: border-box; transition: border-color 0.2s;
+}
+.form-input:focus { outline: none; border-color: var(--primary); }
+.form-error { color: #dc2626; font-size: 0.85rem; margin-bottom: 0.75rem; }
+.required { color: #dc2626; }
 
 .page-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
 .page-head .admin-title { margin: 0; }

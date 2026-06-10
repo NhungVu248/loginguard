@@ -26,6 +26,12 @@ async function start() {
     console.log('Kết nối database thành công.');
     await sequelize.sync({ alter: true });
     console.log('Models đã được đồng bộ.');
+
+    // UC09 – Khởi tạo cấu hình mặc định vào DB (chỉ thêm nếu chưa có)
+    const configService = require('./src/utils/configService');
+    await configService.seedDefaults();
+    console.log('Cấu hình hệ thống đã được khởi tạo.');
+
     app.listen(PORT, () => console.log(`Server đang chạy tại http://localhost:${PORT}`));
   } catch (err) {
     console.error('Khởi động server thất bại:', err);

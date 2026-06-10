@@ -11,6 +11,8 @@ import AdminDashboardPage from './pages/AdminDashboardPage';
 import AdminLogsPage      from './pages/AdminLogsPage';
 import AdminAlertsPage    from './pages/AdminAlertsPage';
 import AdminUsersPage     from './pages/AdminUsersPage';
+import AdminIPPage        from './pages/AdminIPPage';
+import AdminConfigPage    from './pages/AdminConfigPage';
 
 export default function App() {
   return (
@@ -26,10 +28,12 @@ export default function App() {
         <Route path="/change-password" element={<PrivateRoute><ChangePasswordPage /></PrivateRoute>} />
 
         {/* Admin protected */}
-        <Route path="/admin"         element={<AdminRoute><AdminDashboardPage /></AdminRoute>} />
-        <Route path="/admin/logs"    element={<AdminRoute><AdminLogsPage /></AdminRoute>} />
-        <Route path="/admin/alerts"  element={<AdminRoute><AdminAlertsPage /></AdminRoute>} />
-        <Route path="/admin/users"   element={<AdminRoute><AdminUsersPage /></AdminRoute>} />
+        <Route path="/admin"          element={<AdminRoute><AdminDashboardPage /></AdminRoute>} />
+        <Route path="/admin/logs"     element={<AdminRoute><AdminLogsPage /></AdminRoute>} />
+        <Route path="/admin/alerts"   element={<AdminRoute><AdminAlertsPage /></AdminRoute>} />
+        <Route path="/admin/users"    element={<AdminRoute><AdminUsersPage /></AdminRoute>} />
+        <Route path="/admin/ips"      element={<AdminRoute><AdminIPPage /></AdminRoute>} />
+        <Route path="/admin/config"   element={<AdminRoute><AdminConfigPage /></AdminRoute>} />
 
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>

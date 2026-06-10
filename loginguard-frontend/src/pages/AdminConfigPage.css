@@ -1,0 +1,121 @@
+@import './admin-shared.css';
+
+.config-loading {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.config-group {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.config-group-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.config-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.config-row:last-child { border-bottom: none; }
+
+.config-label-wrap { flex: 1; min-width: 0; }
+
+.config-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.config-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+
+.config-range {
+  font-size: 0.78rem;
+  color: var(--primary);
+  background: rgba(99, 102, 241, 0.08);
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+.config-input-wrap { width: 180px; flex-shrink: 0; }
+
+.config-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  box-sizing: border-box;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+.config-input:focus { outline: none; border-color: var(--primary); }
+
+.config-meta {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.config-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.config-history-toggle {
+  margin-bottom: 1rem;
+}
+
+.btn-outline {
+  padding: 0.5rem 1.2rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.td-old { color: #ef4444; text-decoration: line-through; font-size: 0.88rem; }
+.td-new { color: #22c55e; font-weight: 600; font-size: 0.88rem; }
+
+.btn-danger {
+  padding: 0.55rem 1.4rem;
+  background: #ef4444; color: #fff;
+  border: none; border-radius: 8px;
+  font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-danger:hover { background: #dc2626; }

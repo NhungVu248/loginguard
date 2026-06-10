@@ -20,6 +20,7 @@ export default function AdminDashboardPage() {
     { label: 'Đăng nhập hôm nay', value: stats.loginsToday, accent: '#0891b2', path: '/admin/logs' },
     { label: 'Thất bại hôm nay', value: stats.failedToday,  accent: '#f59e0b', path: '/admin/logs' },
     { label: 'Cảnh báo mới',     value: stats.newAlerts,    accent: '#7c3aed', path: '/admin/alerts', alert: stats.newAlerts > 0 },
+    { label: 'IP đang bị chặn', value: stats.activeBlocks ?? 0, accent: '#ef4444', path: '/admin/ips' },
   ] : [];
 
   return (

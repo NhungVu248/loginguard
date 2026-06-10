@@ -10,10 +10,12 @@ function getAdminName(): string {
 }
 
 const LINKS = [
-  { path: '/admin',        label: '📊 Tổng quan' },
-  { path: '/admin/logs',   label: '📋 Log đăng nhập' },
-  { path: '/admin/alerts', label: '🔔 Cảnh báo' },
-  { path: '/admin/users',  label: '👥 Người dùng' },
+  { path: '/admin',         label: '📊 Tổng quan' },
+  { path: '/admin/logs',    label: '📋 Log đăng nhập' },
+  { path: '/admin/alerts',  label: '🔔 Cảnh báo' },
+  { path: '/admin/users',   label: '👥 Người dùng' },
+  { path: '/admin/ips',     label: '🛡️ Chặn IP' },
+  { path: '/admin/config',  label: '⚙️ Cấu hình' },
 ];
 
 export default function AdminNavbar() {
